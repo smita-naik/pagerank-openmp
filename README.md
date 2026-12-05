@@ -82,6 +82,14 @@ The [local analysis](report/local-validation.md) records 924 verified timing sol
 
 The completed ARC dataset contains 2,310 full timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. See the [performance summary](results/performance_summary.md) for both highest-speedup and lowest-runtime configurations, and the [figure guide](plots/README.md) for 45 validated figures with PNG/PDF/SVG exports and reproduction commands. Node/SMT differences, variability, fixed chunk choices, and the limits of locality evidence are documented there.
 
+Check the committed figure bundle without regenerating figures or running benchmarks:
+
+```sh
+.venv/bin/python scripts/validate_visualizations.py
+```
+
+This verifies source and image hashes, traces every plotted coordinate to its CSV cells, and checks PNG, PDF, and SVG exports. The separate visualization CI job runs the same check.
+
 ## ARC execution
 
 [Slurm template](scripts/arc.slurm) requests one node, one task and 16 CPUs; [legacy LSF template](scripts/arc.lsf) keeps all slots on one host. Adapt account, partition/queue, memory, compiler module and thread counts to your allocation. No job has been submitted automatically. NCSU's [current parallel-job guide](https://hpc.ncsu.edu/RunningJobs/Parallel.php) documents Slurm; consult its [migration status](https://hpc.ncsu.edu/RunningJobs/Status.php) before choosing a scheduler.

@@ -79,3 +79,11 @@ The five independent full runs are on c11/c12/c13/c14. All report Silver 4110, b
 Use `comparison/speedup-fixed`, `comparison/efficiency-fixed`, `comparison/chunk-sensitivity-16`, the two `comparison/profile-*imbalance` panels, `comparison/locality-runtime-ratio`, and `comparison/best-speedup-16`. The detailed per-run plots preserve every measured chunk; the comparison figures emphasize readable fixed choices.
 
 The exploratory highest-speedup winner and lowest-median-runtime winner differ for skewed and hub. Both are documented in [the performance summary](../results/performance_summary.md). Do not report the tuning winner as held-out validation or attribute locality timing differences directly to cache misses.
+
+## Validate the committed figures
+
+```sh
+.venv/bin/python scripts/validate_visualizations.py --directory plots/arc
+```
+
+This read-only check verifies the recorded input and image hashes, the three export formats per figure, and all plotted coordinates. It decodes PNGs, renders PDFs, and parses SVGs without running PageRank or regenerating any artifact. CI runs the plotting regression tests and this validation in a separate job.

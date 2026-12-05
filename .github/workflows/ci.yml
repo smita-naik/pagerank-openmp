@@ -9,3 +9,21 @@ jobs:
         run: make CXX=g++ -j2 test
       - name: Address and undefined behavior sanitizers
         run: make CXX=g++ sanitize
+  visualizations:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: /tmp/pagerank-matplotlib
+      XDG_CACHE_HOME: /tmp/pagerank-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install figure validation dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Plotting regression tests without benchmark execution
+        run: python -m unittest discover -s tests -p test_visualizations.py
+      - name: Verify committed figure bundle and original source hashes
+        run: python scripts/validate_visualizations.py
