@@ -109,6 +109,10 @@ The original [project proposal](Smita_Naik_Parallel_System_Proposal.pdf) is pres
 - [x] Implement static, dynamic, guided and edge-balanced variants.
 - [x] Add reproducible benchmark, analysis, plotting and ARC scripts.
 - [x] Run local correctness, sanitizer, six-graph timing and profiling studies.
-- [ ] Complete the full ARC dataset/thread/chunk/affinity study.
-- [ ] Collect Linux hardware-counter evidence for memory behavior.
+- [x] Complete the ARC synthetic-graph thread and chunk study (2,310 timing measurements).
+- [x] Collect separate ARC workload profiles (216 measurements) and same-node locality timings (924 measurements).
+- [x] Produce 45 validated figures and the measured performance summary.
+- [ ] Extend coverage to additional graph sizes and real-world datasets.
+- [ ] Compare close and spread affinity under matched hardware conditions.
+- [ ] Collect Linux hardware-counter evidence where permitted, or document its absence as a limitation.
 - [ ] Complete the final report and presentation.

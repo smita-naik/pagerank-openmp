@@ -1,5 +1,21 @@
 # Experimental protocol
 
+## Completed ARC coverage
+
+The committed ARC study covers five synthetic graph families, each with 100,000 vertices and 1,000,000 edges. It uses 100 fixed PageRank iterations, damping 0.85, uniform initialization, a serial correctness check, and a warmup before each measured solve.
+
+| Experiment | Graphs | Threads | Chunk parameters | Repeats | Measurements |
+| --- | --- | --- | --- | --- | --- |
+| Full timing | Uniform, skewed, hub, local, local-permuted | 1, 2, 4, 8, 16 | 0, 16, 64, 256 | 7 | 2,310 |
+| Instrumented profiling | Skewed, hub | 1, 2, 4, 8, 16 | 0, 64 | 3 | 216 |
+| Same-node locality timing | Local, local-permuted | 1, 2, 4, 8, 16 | 0, 16, 64, 256 | 7 | 924 |
+
+Serial has one measured p=1 configuration; edge-balanced has one configuration per thread count. Chunk parameters apply only to static, dynamic, and guided scheduling. Parameter 0 means static blocks or the runtime's dynamic/guided default of 1. Thus a full graph has 66 configurations and seven repeats; a profiled graph has 36 configurations and three repeats.
+
+The independent full runs use c11–c14. All report Xeon Silver 4110 CPUs, but c11 reports two hardware threads per core while c12–c14 report one. Each speedup uses the matching graph/run serial baseline. The locality comparison uses both graphs in job 341577 on c11; profiling uses job 341576 on c11 and remains separate from uninstrumented timings.
+
+See the [measured performance summary](../results/performance_summary.md), [figure guide](../plots/README.md), and [validation record](../plots/arc/validation.json). The broader protocol below describes intended follow-up coverage as well as the completed study: multiple graph sizes, real datasets, spread affinity, and hardware counters have not been measured in the supplied ARC results. Those extensions must not be presented as completed experiments.
+
 ## Questions and controlled comparisons
 
 1. **Scheduling overhead:** Compare static blocks against dynamic/guided chunks 1, 16, 64, 256, 1024 on uniform graphs. Include every OpenMP strategy at p=1 to measure overhead against the serial loop. Keep algorithm parameters, graph bytes, executable and iteration count fixed.
