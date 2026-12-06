@@ -33,7 +33,15 @@ echo "Dataset directory: $PR_DATA"
 squeue -u snaik4
 ```
 
-This 4-CPU job builds the existing implementation, runs its C++ and CLI tests with an OpenMP thread limit of 4, generates uniform and skewed graphs with 1 million vertices and 10 million edges, and downloads Wikipedia Vote and Google web graph. It refuses an existing output directory and records dataset SHA-256 hashes. Real graphs retain raw numeric IDs, including gaps; the program's vertex count may differ from the publisher's active-vertex count.
+This job reserves c11's 16 CPU slots to match its observed full-node batch affinity mask. Compilation uses four concurrent processes, and the existing C++ and CLI suites run within the 16-thread limit. It generates uniform and skewed graphs with 1 million vertices and 10 million edges, and downloads Wikipedia Vote and Google web graph. It refuses an existing output directory and records dataset SHA-256 hashes. Real graphs retain raw numeric IDs, including gaps; the program's vertex count may differ from the publisher's active-vertex count.
+
+If an older copy of the script fails with `Allowed mask exposes 16 physical cores, requested 4`, no CPU work or dataset generation has started. Preserve that job's logs and retry with a command-line override:
+
+```sh
+PREP=$(sbatch --parsable --cpus-per-task=16 --nodelist="$PR_NODE" scripts/arc_extra_data.sbatch "$PR_DATA")
+```
+
+The script's original four-slot request was insufficient to match this node's exposed mask; the guard remains enabled.
 
 After the preparation job finishes:
 

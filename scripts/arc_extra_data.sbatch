@@ -3,11 +3,13 @@
 #SBATCH --partition=class
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=16
 #SBATCH --time=00:45:00
 #SBATCH --output=logs/pr-extra-data-%j.out
 #SBATCH --error=logs/pr-extra-data-%j.err
 # Submit from the home-filesystem repository root. Pass a NEW BeeGFS directory.
+# c11 exposes its entire 16-core batch affinity mask; reserve all 16 CPU slots.
+# Compilation still uses only four concurrent compiler processes.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 DATA=${1:?Pass a new directory under /mnt/beegfs/snaik4/}
