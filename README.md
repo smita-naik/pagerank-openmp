@@ -76,11 +76,13 @@ See the [experimental protocol](docs/experiments.md), [profiling instructions](d
 
 ## Measured local validation
 
-The [local analysis](report/local-validation.md) records 924 verified timing solves across six graphs and 90 separate profiling solves on an Apple M4. Release and address/undefined-behavior sanitizer suites pass 14,143 C++ checks, 43 CLI/input cases, and four experiment-script tests. The report includes measured speedups, workload imbalance, uncertainty, reproducible source snapshots, compressed raw evidence and selected figures. These local results are exploratory; the later ARC scaling results are linked below. Linux hardware-counter measurements are not part of the supplied evidence.
+The [local analysis](report/local-validation.md) records 924 verified timing solves across six graphs and 90 separate profiling solves on an Apple M4. Release and address/undefined-behavior sanitizer suites pass 14,143 C++ checks, 43 CLI/input cases, and four experiment-script tests. The report includes measured speedups, workload imbalance, uncertainty, reproducible source snapshots, compressed raw evidence and selected figures. These local results are exploratory; the later ARC scaling results are linked below. Separate Linux hardware-counter data have also been collected on ARC; their analysis is pending and their scope is the whole process, rather than the PageRank kernel alone.
 
 ## ARC results and report figures
 
-The completed ARC dataset contains 2,310 full timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. See the [performance summary](results/performance_summary.md) for both highest-speedup and lowest-runtime configurations, and the [figure guide](plots/README.md) for 45 validated figures with PNG/PDF/SVG exports and reproduction commands. Node/SMT differences, variability, fixed chunk choices, and the limits of locality evidence are documented there.
+The original analyzed ARC dataset contains 2,310 full timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. See the [performance summary](results/performance_summary.md) for both highest-speedup and lowest-runtime configurations, and the [figure guide](plots/README.md) for 45 validated figures with PNG/PDF/SVG exports and reproduction commands. Node/SMT differences, variability, fixed chunk choices, and the limits of locality evidence are documented there.
+
+Additional collected results cover Wiki-Vote, web-Google, one-million-vertex uniform and skewed graphs, and a same-node close/spread affinity comparison in `results/affinity-358070/`. The large-skewed job timed out; its six complete repeat blocks are usable, while its incomplete seventh block must be excluded from balanced comparisons. Affinity and `perf` analysis is still pending. The `perf` data cover graph loading, allocation, initialization, and PageRank execution; inspect event support and multiplexing before drawing conclusions. Primary graph runs remain confounded by node/SMT differences: c11 reports two hardware threads per core, while c12–c14 report one.
 
 Check the committed figure bundle without regenerating figures or running benchmarks:
 
@@ -120,7 +122,8 @@ The original [project proposal](Smita_Naik_Parallel_System_Proposal.pdf) is pres
 - [x] Complete the ARC synthetic-graph thread and chunk study (2,310 timing measurements).
 - [x] Collect separate ARC workload profiles (216 measurements) and same-node locality timings (924 measurements).
 - [x] Produce 45 validated figures and the measured performance summary.
-- [ ] Extend coverage to additional graph sizes and real-world datasets.
-- [ ] Compare close and spread affinity under matched hardware conditions.
-- [ ] Collect Linux hardware-counter evidence where permitted, or document its absence as a limitation.
+- [x] Collect additional graph-size and real-world dataset measurements.
+- [x] Collect close and spread affinity measurements under matched hardware conditions.
+- [x] Collect Linux hardware-counter data, with whole-process scope documented.
+- [ ] Complete analysis of the additional datasets, affinity and hardware-counter data for the final report.
 - [ ] Complete the final report and presentation.

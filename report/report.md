@@ -4,9 +4,11 @@ Smita Naik — CSC 548, NCSU — Fall 2026
 
 ## Study scope
 
-This study evaluates serial, static, dynamic, guided, and edge-balanced PageRank on multicore CPUs. The completed ARC campaign contains 2,310 primary timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. All five synthetic graph families have 100,000 vertices and 1,000,000 edges. Results identify workload-dependent tradeoffs rather than a universally best scheduler.
+This study evaluates serial, static, dynamic, guided, and edge-balanced PageRank on multicore CPUs. The original analyzed ARC campaign contains 2,310 primary timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. Its five synthetic graph families have 100,000 vertices and 1,000,000 edges. Additional collected ARC data cover larger synthetic graphs, two public networks, close/spread affinity, and hardware counters. Results identify workload-dependent tradeoffs rather than a universally best scheduler.
 
-Implementation correctness and local sanitizer validation are documented in [local validation](local-validation.md). ARC results, hardware metadata, and both configuration-ranking definitions are summarized in the [measured performance summary](../results/performance_summary.md). This report covers those completed experiments; additional graph sizes, real graphs, spread affinity, and hardware counters remain outside its measured scope.
+Implementation correctness and local sanitizer validation are documented in [local validation](local-validation.md). The original ARC results, hardware metadata, and both configuration-ranking definitions are summarized in the [measured performance summary](../results/performance_summary.md). The numerical analysis below currently covers that original campaign. Additional measurements are present in the repository; their final-report integration, including affinity and `perf` analysis, remains pending. Collected data must not be confused with completed analysis.
+
+The extension includes Wiki-Vote, web-Google, uniform and skewed graphs with 1,000,000 vertices and 10,000,000 edges, and close/spread timings in `results/affinity-358070/`. The large-skewed job timed out after 456 measurements: six complete 66-configuration blocks can be used, with the incomplete seventh block excluded in full. The separate `perf` run measures the whole process, including loading and setup; it is not kernel-only evidence, and event support and multiplexing must be inspected before interpretation.
 
 ## Problem and research questions
 
@@ -90,13 +92,13 @@ Relabeling is associated with higher median runtime, particularly for static and
 
 Reduction ordering can change low bits or convergence iteration counts, so scaling uses fixed iterations and checks numerical tolerance rather than bitwise identity. Warmups and serial verification produce warm repeated-solve conditions. Three profiling repeats give limited information about variability. Observed winner selection can overstate the performance expected on new repetitions.
 
-Only one graph size and synthetic graph families are measured on ARC. Real graphs, larger working sets crossing cache capacities, close/spread comparisons, and hardware-counter evidence would strengthen external validity. Graph and buffer initialization are serial first-touch operations; worker placement and NUMA page placement were not independently established. Logical edge throughput is not measured memory bandwidth. Node/SMT differences limit causal comparisons across the five primary graph runs.
+The original analysis below uses one synthetic graph size; larger synthetic graphs and real-graph measurements have since been collected, along with same-node close/spread timings and whole-process hardware-counter data. These extensions still require final-report analysis and integration. Whole-process counters cannot be treated as isolated PageRank-kernel measurements. Graph and buffer initialization are serial first-touch operations; worker placement and NUMA page placement were not independently established. Logical edge throughput is not measured memory bandwidth. Node/SMT differences remain a confounder across the five primary graph runs: c11 reports SMT=2, whereas c12–c14 report SMT=1.
 
 ## Conclusions
 
 Scheduling choice depends on graph structure, chunk size, and the costs of balancing work. Edge-balanced reaches high observed speedup on regular/local graphs and substantially reduces the assigned-edge imbalance of skewed rows. Dynamic scheduling with a suitable chunk achieves the lowest observed median runtime on skewed and hub, while static blocks are fastest on the permuted-local graph. A dominant incoming row remains indivisible under every variant, limiting the benefit of adding workers.
 
-The same-node locality experiment links relabeling to runtime differences under fixed configurations, but it does not identify a cache-miss mechanism. The completed measurements support workload-specific conclusions and explicit limitations; broader datasets and controlled placement experiments are the next steps toward general performance claims.
+The same-node locality experiment links relabeling to runtime differences under fixed configurations, but it does not identify a cache-miss mechanism. The analyzed measurements support workload-specific conclusions and explicit limitations. The collected broader datasets, affinity timings, and whole-process counters must be analyzed before extending those conclusions.
 
 ## References
 
