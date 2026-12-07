@@ -1,0 +1,1 @@
+Policy order: close then spread; configuration order randomized within each policy.

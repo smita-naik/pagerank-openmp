@@ -1,0 +1,1 @@
+perf exited successfully; inspect event support and multiplexing in perf/perf.csv

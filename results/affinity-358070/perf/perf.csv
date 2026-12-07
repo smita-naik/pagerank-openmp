@@ -1,0 +1,8 @@
+# started on Sun Dec  6 14:57:28 2026
+
+6121250425,,cycles:u,1.00%,1666908644,66.86,,
+10778403036,,instructions:u,0.03%,2081074493,83.29,1.75,insn per cycle
+8965381,,cache-references:u,3.31%,2081725101,83.31,,
+1470303,,cache-misses:u,6.93%,2081635492,83.31,16.434,of all cache refs
+2110165414,,branches:u,0.00%,2081648842,83.31,,
+103954448,,branch-misses:u,0.14%,2082645293,83.38,4.93,of all branches

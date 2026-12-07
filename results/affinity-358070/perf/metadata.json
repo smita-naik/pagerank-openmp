@@ -1,0 +1,29 @@
+{
+  "command": [
+    "perf",
+    "stat",
+    "-x",
+    ",",
+    "-r",
+    "3",
+    "-e",
+    "cycles,instructions,cache-references,cache-misses,branches,branch-misses",
+    "-o",
+    "results/affinity-358070/perf/perf.csv",
+    "--",
+    "/home/snaik4/pagerank-openmp/build/pagerank",
+    "--graph",
+    "data/pr-local-100k-1m.mtx",
+    "--strategy",
+    "edge-balanced",
+    "--threads",
+    "16",
+    "--iterations",
+    "1000",
+    "--tolerance",
+    "0"
+  ],
+  "returncode": 0,
+  "scope": "whole process including graph loading, allocation and initialization; not kernel-only counters",
+  "interpretation": "Inspect unsupported/not-counted events and multiplex percentages before drawing conclusions."
+}
