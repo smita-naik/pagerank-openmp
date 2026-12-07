@@ -76,7 +76,7 @@ def main():
     ac={c for c in conf if c[2] in (0,64)}
     for policy in ('close','spread'):
         affinity[policy]=summarize(load('affinity-358070/'+policy,ac))
-    key=lambda r:(Path(r['graph']).name,r['strategy'],r['threads'],r['chunk'])
+    key=lambda r:(Path(r['graph']).name,r['strategy'],r.get('threads',r.get('actual_threads')),r['chunk'])
     indexed={p:{key(r):r for r in rows} for p,rows in affinity.items()}
     assert indexed['close'].keys()==indexed['spread'].keys()
     for k in indexed['close']:

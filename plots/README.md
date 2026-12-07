@@ -1,6 +1,6 @@
 # ARC performance figures
 
-Generated locally from the seven completed ARC result sets. No PageRank benchmark was rerun and no original measurement file was changed.
+This 45-figure bundle was generated locally from the original seven completed ARC result sets (five full graph runs, profiling, and same-node locality). It does not represent the later real/larger-graph, affinity or hardware-counter analysis; see the [performance summary](../results/performance_summary.md). No PageRank benchmark was rerun and no original measurement file was changed.
 
 ## Reproduction
 
@@ -65,7 +65,7 @@ The five independent full runs are on c11/c12/c13/c14. All report Silver 4110, b
 | [comparison/chunk-sensitivity-16](arc/comparison/chunk-sensitivity-16.png) | full-341570-pr-skewed-100k-1m, full-341571-pr-uniform-100k-1m, full-341572-pr-hub-100k-1m, full-341573-pr-local-100k-1m, full-341574-pr-local-permuted-100k-1m | All chunks 0/16/64/256 at p=16; categorical x positions. No per-point tuning. |
 | [comparison/profile-edge_imbalance](arc/comparison/profile-edge_imbalance.png) | profile-341576 | Only skewed/hub were profiled. Instrumented times are not mixed with primary timing runs. Fixed chunks at every p and graph: static blocks; dynamic 64; guided 64; edge-balanced. Serial is p=1. |
 | [comparison/profile-update_time_imbalance](arc/comparison/profile-update_time_imbalance.png) | profile-341576 | Only skewed/hub were profiled. Instrumented times are not mixed with primary timing runs. Fixed chunks at every p and graph: static blocks; dynamic 64; guided 64; edge-balanced. Serial is p=1. |
-| [comparison/locality-runtime](arc/comparison/locality-runtime.png) | locality-341577 | Both graphs use the same node/job, executable and parameters. No cache counters were collected. |
+| [comparison/locality-runtime](arc/comparison/locality-runtime.png) | locality-341577 | Both graphs use the same node/job, executable and parameters. No cache counters were collected in this locality job (341577); separate job 358070 contains whole-process counters. |
 | [comparison/locality-runtime-ratio](arc/comparison/locality-runtime-ratio.png) | locality-341577 | Ratio = permuted median / local median; min/max bounds are not confidence intervals. No claim of cache-miss causality. |
 | [comparison/best-speedup-16](arc/comparison/best-speedup-16.png) | full-341570-pr-skewed-100k-1m, full-341571-pr-uniform-100k-1m, full-341572-pr-hub-100k-1m, full-341573-pr-local-100k-1m, full-341574-pr-local-permuted-100k-1m | Post-hoc maximum paired speedup at p=16; runtime ranking may differ because paired speedup is not a ratio of medians. |
 | [comparison/best-efficiency-16](arc/comparison/best-efficiency-16.png) | full-341570-pr-skewed-100k-1m, full-341571-pr-uniform-100k-1m, full-341572-pr-hub-100k-1m, full-341573-pr-local-100k-1m, full-341574-pr-local-permuted-100k-1m | Post-hoc maximum paired speedup at p=16; runtime ranking may differ because paired speedup is not a ratio of medians. |

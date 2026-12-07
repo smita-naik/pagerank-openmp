@@ -31,4 +31,4 @@ Investigate these hypotheses with evidence:
 | Permuted graph slower | Worse contribution locality, changed row ordering | Same topology check, workload stats, cache events |
 | Spread worse across sockets | Remote accesses or placement | NUMA topology, default vs controlled memory placement |
 
-Never infer a specific cache-miss mechanism solely from a speedup plot. Streaming CSR access does not make the contribution lookups sequential. On this Mac, Linux perf and ARC-specific measurements are unavailable; local plots must be labeled accordingly.
+Never infer a specific cache-miss mechanism solely from a speedup plot. Streaming CSR access does not make the contribution lookups sequential. Linux perf cannot execute on this Mac; local plots must be labeled accordingly. Recorded ARC measurements are committed separately, including [job 358070 whole-process counters](../results/affinity-358070/perf/) and the [final analysis](../results/performance_summary.md#affinity-and-whole-process-hardware-counters).

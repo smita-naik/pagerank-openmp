@@ -2,13 +2,13 @@
 
 Smita Naik — CSC 548, NCSU — Fall 2026
 
-## Study scope
+## Scope of this original-campaign summary
 
 This study evaluates serial, static, dynamic, guided, and edge-balanced PageRank on multicore CPUs. The original analyzed ARC campaign contains 2,310 primary timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. Its five synthetic graph families have 100,000 vertices and 1,000,000 edges. Additional collected ARC data cover larger synthetic graphs, two public networks, close/spread affinity, and hardware counters. Results identify workload-dependent tradeoffs rather than a universally best scheduler.
 
-Implementation correctness and local sanitizer validation are documented in [local validation](local-validation.md). The original ARC results, hardware metadata, and both configuration-ranking definitions are summarized in the [measured performance summary](../results/performance_summary.md). The numerical analysis below currently covers that original campaign. Additional measurements are present in the repository; their final-report integration, including affinity and `perf` analysis, remains pending. Collected data must not be confused with completed analysis.
+Implementation correctness and local sanitizer validation are documented in [local validation](local-validation.md). The original ARC results, hardware metadata, and both configuration-ranking definitions are summarized in the [measured performance summary](../results/performance_summary.md). The complete analysis, including larger/public graphs, affinity and `perf`, is contained in the final ACM report and summarized in the repository performance summary. This Markdown document summarizes the original ARC campaign; its original tables are retained rather than presented as the whole final study. See the [extension performance summary](../results/performance_summary.md#real-graph-and-larger-graph-extension).
 
-The extension includes Wiki-Vote, web-Google, uniform and skewed graphs with 1,000,000 vertices and 10,000,000 edges, and close/spread timings in `results/affinity-358070/`. The large-skewed job timed out after 456 measurements: six complete 66-configuration blocks can be used, with the incomplete seventh block excluded in full. The separate `perf` run measures the whole process, including loading and setup; it is not kernel-only evidence, and event support and multiplexing must be inspected before interpretation.
+The analyzed extension includes Wiki-Vote, web-Google, uniform and skewed graphs with 1,000,000 vertices and 10,000,000 edges, and close/spread timings in `results/affinity-358070/`. It adds 1,782 usable graph timings and 1,008 affinity timings. The large-skewed job timed out after 456 measurements: its six complete 66-configuration blocks are analyzed, with the incomplete seventh block excluded in full. The separate `perf` run measures the whole process, including loading and setup; its multiplexed events are supporting observations, not kernel-only evidence or proof of a cache mechanism.
 
 ## Problem and research questions
 
@@ -52,7 +52,7 @@ Ranking by highest paired speedup instead selects edge-balanced on skewed (3.255
 
 ![Strong scaling with fixed scheduler configurations](../plots/arc/comparison/speedup-fixed.png)
 
-The fixed-configuration comparison uses static blocks, dynamic chunk 64, guided chunk 64, and edge-balanced at every graph and thread count. It does not join a different winning chunk at each point. Uniform and local scale substantially better than hub in their respective runs. Static blocks and edge-balanced are both competitive on relatively regular graphs; imbalance becomes more important on skewed rows. Dynamic chunk 1 is costly in these measurements, while larger chunks reduce that penalty. Runtime dispatch and scattered ownership are plausible explanations, but hardware-counter attribution is unavailable.
+The fixed-configuration comparison uses static blocks, dynamic chunk 64, guided chunk 64, and edge-balanced at every graph and thread count. It does not join a different winning chunk at each point. Uniform and local scale substantially better than hub in their respective runs. Static blocks and edge-balanced are both competitive on relatively regular graphs; imbalance becomes more important on skewed rows. Dynamic chunk 1 is costly in these measurements, while larger chunks reduce that penalty. Runtime dispatch and scattered ownership are plausible explanations, but the separate whole-process counters do not isolate a scheduling or cache cause.
 
 Local p=16 edge-balanced has a runtime coefficient of variation of 0.481. Its median is useful, but the wide observed range makes a single timing inadequate. The [chunk sensitivity](../plots/arc/comparison/chunk-sensitivity-16.pdf) and [variability](../plots/arc/comparison/runtime-variability-16.pdf) figures retain the other tested configurations and noisy samples. Differences between graph families are not attributed solely to graph structure because their primary runs are on different nodes/SMT configurations.
 
@@ -92,13 +92,13 @@ Relabeling is associated with higher median runtime, particularly for static and
 
 Reduction ordering can change low bits or convergence iteration counts, so scaling uses fixed iterations and checks numerical tolerance rather than bitwise identity. Warmups and serial verification produce warm repeated-solve conditions. Three profiling repeats give limited information about variability. Observed winner selection can overstate the performance expected on new repetitions.
 
-The original analysis below uses one synthetic graph size; larger synthetic graphs and real-graph measurements have since been collected, along with same-node close/spread timings and whole-process hardware-counter data. These extensions still require final-report analysis and integration. Whole-process counters cannot be treated as isolated PageRank-kernel measurements. Graph and buffer initialization are serial first-touch operations; worker placement and NUMA page placement were not independently established. Logical edge throughput is not measured memory bandwidth. Node/SMT differences remain a confounder across the five primary graph runs: c11 reports SMT=2, whereas c12–c14 report SMT=1.
+The original analysis in this Markdown summary uses one synthetic graph size. The final ACM report also analyzes larger synthetic graphs, real graphs, same-node close/spread timings, and whole-process hardware-counter data. The close and spread phases ran sequentially in that order, leaving temporal drift as a possible confounder. Whole-process counters cannot be treated as isolated PageRank-kernel measurements. Graph and buffer initialization are serial first-touch operations; worker placement and NUMA page placement were not independently established. Logical edge throughput is not measured memory bandwidth. Node/SMT differences remain a confounder across the five primary graph runs: c11 reports SMT=2, whereas c12–c14 report SMT=1.
 
 ## Conclusions
 
 Scheduling choice depends on graph structure, chunk size, and the costs of balancing work. Edge-balanced reaches high observed speedup on regular/local graphs and substantially reduces the assigned-edge imbalance of skewed rows. Dynamic scheduling with a suitable chunk achieves the lowest observed median runtime on skewed and hub, while static blocks are fastest on the permuted-local graph. A dominant incoming row remains indivisible under every variant, limiting the benefit of adding workers.
 
-The same-node locality experiment links relabeling to runtime differences under fixed configurations, but it does not identify a cache-miss mechanism. The analyzed measurements support workload-specific conclusions and explicit limitations. The collected broader datasets, affinity timings, and whole-process counters must be analyzed before extending those conclusions.
+The same-node locality experiment links relabeling to runtime differences under fixed configurations, but it does not identify a cache-miss mechanism. The analyzed measurements support workload-specific conclusions and explicit limitations. The final ACM report extends the analysis to larger/public datasets, affinity timings, and whole-process counters while retaining these causal limitations.
 
 ## References
 

@@ -76,13 +76,15 @@ See the [experimental protocol](docs/experiments.md), [profiling instructions](d
 
 ## Measured local validation
 
-The [local analysis](report/local-validation.md) records 924 verified timing solves across six graphs and 90 separate profiling solves on an Apple M4. Release and address/undefined-behavior sanitizer suites pass 14,143 C++ checks, 43 CLI/input cases, and four experiment-script tests. The report includes measured speedups, workload imbalance, uncertainty, reproducible source snapshots, compressed raw evidence and selected figures. These local results are exploratory; the later ARC scaling results are linked below. Separate Linux hardware-counter data have also been collected on ARC; their analysis is pending and their scope is the whole process, rather than the PageRank kernel alone.
+The [local analysis](report/local-validation.md) records 924 verified timing solves across six graphs and 90 separate profiling solves on an Apple M4. Release and address/undefined-behavior sanitizer suites pass 14,143 C++ checks, 43 CLI/input cases, and four experiment-script tests. The report includes measured speedups, workload imbalance, uncertainty, reproducible source snapshots, compressed raw evidence and selected figures. These local results are exploratory; the later ARC scaling results are linked below. Separate Linux hardware-counter measurements are analyzed in the [performance summary](results/performance_summary.md#affinity-and-whole-process-hardware-counters), with whole-process scope and multiplexing limitations.
 
 ## ARC results and report figures
 
 The original analyzed ARC dataset contains 2,310 full timing measurements, 216 instrumented measurements, and 924 same-node locality measurements. See the [performance summary](results/performance_summary.md) for both highest-speedup and lowest-runtime configurations, and the [figure guide](plots/README.md) for 45 validated figures with PNG/PDF/SVG exports and reproduction commands. Node/SMT differences, variability, fixed chunk choices, and the limits of locality evidence are documented there.
 
-Additional collected results cover Wiki-Vote, web-Google, one-million-vertex uniform and skewed graphs, and a same-node close/spread affinity comparison in `results/affinity-358070/`. The large-skewed job timed out; its six complete repeat blocks are usable, while its incomplete seventh block must be excluded from balanced comparisons. Affinity and `perf` analysis is still pending. The `perf` data cover graph loading, allocation, initialization, and PageRank execution; inspect event support and multiplexing before drawing conclusions. Primary graph runs remain confounded by node/SMT differences: c11 reports two hardware threads per core, while c12–c14 report one.
+The completed ARC analysis covers Wiki-Vote, web-Google, one-million-vertex synthetic graphs, a controlled close-versus-spread affinity study, and whole-process `perf stat` measurements. The extension contributes **1,782 usable timings** and affinity job 358070 contributes **1,008 timings**: the full campaign analyzes **6,024 uninstrumented timings plus 216 separate workload profiles**, with three separate `perf` process repetitions. The large-skewed job contributes only its six complete blocks (396 timings); the incomplete seventh block (60 timings) is preserved and excluded.
+
+Counter evidence is interpreted conservatively because events are whole-process and multiplexed; it does not isolate a kernel cache-miss mechanism. Affinity policies were measured close first, then spread, so temporal drift remains a limitation. Primary graph runs remain confounded by node/SMT differences: c11 reports two hardware threads per core, while c12–c14 report one. See the [extension summary](results/performance_summary.md#real-graph-and-larger-graph-extension) for values and source directories.
 
 Check the committed figure bundle without regenerating figures or running benchmarks:
 
@@ -104,9 +106,9 @@ include/      Public graph and solver interfaces
 tests/        Correctness tests and small graph fixtures
 scripts/      Experiment and analysis scripts
 data/         Local graph datasets (ignored by Git)
-results/      Experiment output (ignored by Git)
+results/      Selected committed ARC evidence; other generated output ignored
 docs/         Methodology and project documentation
-plots/        Generated SVG/PDF figures (ignored by Git)
+plots/        Validated committed figures; other generated output ignored
 report/       Report source and measured local validation notes
 ```
 
@@ -125,5 +127,6 @@ The original [project proposal](Smita_Naik_Parallel_System_Proposal.pdf) is pres
 - [x] Collect additional graph-size and real-world dataset measurements.
 - [x] Collect close and spread affinity measurements under matched hardware conditions.
 - [x] Collect Linux hardware-counter data, with whole-process scope documented.
-- [ ] Complete analysis of the additional datasets, affinity and hardware-counter data for the final report.
-- [ ] Complete the final report and presentation.
+- [x] Complete analysis of the additional datasets, affinity and hardware-counter data for the final report.
+- [x] Write the final ACM report.
+- [ ] Complete the presentation.
